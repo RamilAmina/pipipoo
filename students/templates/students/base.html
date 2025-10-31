@@ -1,0 +1,54 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}College Site{% endblock %}</title>
+
+  <!-- Основной CSS -->
+  <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-left">
+    <a href="{% url 'index' %}" class="nav-link">Главная</a>
+    <span class="nav-sep">|</span>
+    <a href="{% url 'student_list' %}" class="nav-link">Студенты</a>
+    <span class="nav-sep">|</span>
+    <a href="{% url 'profile' %}" class="nav-link">Профиль</a>
+  </div>
+
+    <div>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" style="background:none;border:0;padding:0;color:inherit;cursor:pointer;">
+            Выйти
+          </button>
+       </form>
+
+      {% else %}
+        <a href="{% url 'login' %}">Войти</a> | <a href="{% url 'register' %}">Регистрация</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <main style="padding:20px; min-height:60vh;">
+    <!-- Сообщения (messages) -->
+    {% if messages %}
+      <ul style="list-style:none; padding:0; margin:0 0 16px 0;">
+        {% for message in messages %}
+          <li style="padding:8px 12px; margin-bottom:6px; border-radius:6px; background:#f3f3f3;">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer style="padding:12px 24px; border-top:1px solid #eee; color:#666; text-align:center;">
+    © College Site
+  </footer>
+</body>
+</html>

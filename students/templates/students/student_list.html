@@ -1,0 +1,56 @@
+{% extends 'students/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <div class="header-actions">
+        <h1>Список студентов</h1>
+        
+
+    {% if students %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Фото</th>
+                    <th>Имя</th>
+                    <th>Возраст</th>
+                    <th>Группа</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>
+                        {% if student.photo %}
+                            <img src="{{ student.photo.url }}" alt="{{ student.first_name }}" 
+                                 style="width:80px; height:80px; object-fit:cover; border-radius:6px; border:1px solid #ddd;">
+                        {% else %}
+                            <div style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;background:#f0f0f0;color:#666;border-radius:6px;">
+                                No
+                            </div>
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ student.first_name }} {{ student.last_name }}</strong></td>
+                    <td>{{ student.age }}</td>
+                    <td>{{ student.group }}</td>
+                    <td class="actions">
+                        <a href="{% url 'student_detail' student.pk %}" class="action-btn">Подробнее</a>
+                        <a href="{% url 'student_edit' student.pk %}" class="action-btn">Редактировать</a>
+                        <a href="{% url 'student_delete' student.pk %}" class="action-btn delete">Удалить</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty">Студентов пока нет</div>
+    {% endif %}
+
+     <a href="{% url 'student_create' %}" class="btn">➕ Добавить студента</a>
+
+    <div class="back-link">
+        <a href="{% url 'index' %}" class="btn back">⬅ Назад</a>
+    </div>
+</div>
+{% endblock %}

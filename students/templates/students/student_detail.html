@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ student.first_name }} {{ student.last_name }}</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="student-card">
+            {% if student.photo %}
+                <div style="text-align:center; margin-bottom:16px;">
+                    <img src="{{ student.photo.url }}" alt="{{ student.first_name }}">
+                </div>
+            {% endif %}
+
+            <h1>{{ student.first_name }} {{ student.last_name }}</h1>
+            <p><strong>🎂 Возраст:</strong> {{ student.age }}</p>
+
+            {% if student.group %}
+                <p><strong>🏫 Группа:</strong> {{ student.group.name }} ({{ student.group.course }} курс)</p>
+            {% else %}
+                <p><strong>🏫 Группа:</strong> не указана</p>
+            {% endif %}
+
+            <div class="clubs">
+                <p><strong>🎯 Клубы:</strong></p>
+                {% if student.clubs.all %}
+                    <div class="clubs-list">
+                        {% for club in student.clubs.all %}
+                            <span class="club-tag">{{ club.name }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="no-clubs">Студент не состоит в клубах</p>
+                {% endif %}
+            </div>
+
+            <div class="actions">
+                <a href="{% url 'student_edit' student.pk %}" class="action-btn edit">✏️ Редактировать</a>
+                <a href="{% url 'student_delete' student.pk %}" class="action-btn delete">🗑 Удалить</a>
+            </div>
+        </div>
+
+        <div class="back-link">
+            <a href="{% url 'student_list' %}" class="btn back">⬅ Назад к списку</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{% extends 'students/base.html' %}
+{% load static %}
+
+{% block title %}Главная страница - Система студентов{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'students/style.css' %}">
+
+<div class="container">
+    <header>
+        <h1 class="wer">Главная страница</h1>
+        <p class="welcome-text">
+            Добро пожаловать в систему управления студентами! Здесь вы можете
+            просматривать, добавлять, редактировать и удалять информацию о студентах.
+        </p>
+    </header>
+
+    {% if user.is_authenticated %}
+        <div class="nav-card">
+            <h2>Список студентов</h2>
+            <p>Перейдите к просмотру и управлению списком студентов</p>
+            <a href="{% url 'student_list' %}" class="btn">Перейти к списку студентов</a>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <h3>➕ Добавление</h3>
+                <p>Добавьте нового студента в систему</p>
+            </div>
+            <div class="feature">
+                <h3>✏️ Редактирование</h3>
+                <p>Обновите информацию о существующих студентах</p>
+            </div>
+            <div class="feature">
+                <h3>🔍 Просмотр</h3>
+                <p>Посмотрите подробную информацию о студентах</p>
+            </div>
+        </div>
+    {% else %}
+        <div class="not-auth">
+            <p>Вы не авторизованы. Пожалуйста, <a href="{% url 'login' %}">войдите</a>, чтобы получить доступ к системе студентов.</p>
+        </div>
+    {% endif %}
+
+    <footer>
+        <p>Система управления студентами &copy; 2023</p>
+    </footer>
+</div>
+{% endblock %}

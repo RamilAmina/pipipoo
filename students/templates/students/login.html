@@ -1,0 +1,29 @@
+{% extends 'students/base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<div class="container auth-container">
+  <div class="auth-card">
+    <h2 class="auth-title">Вход</h2>
+
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+      {# Django AuthenticationForm поля обычно: username, password #}
+      {{ form.non_field_errors }}
+      <div class="form-row">
+        {{ form.username.label_tag }}
+        {{ form.username }}
+        {{ form.username.errors }}
+      </div>
+      <div class="form-row">
+        {{ form.password.label_tag }}
+        {{ form.password }}
+        {{ form.password.errors }}
+      </div>
+
+      <button type="submit" class="btn btn--full">Войти</button>
+    </form>
+
+    <p class="auth-note">Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
+  </div>
+</div>
+{% endblock %}

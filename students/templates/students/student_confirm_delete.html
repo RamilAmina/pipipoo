@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Удалить студента</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="delete-card">
+            <h1>Удаление студента</h1>
+            <p>Вы уверены, что хотите удалить <b>{{ student.name }}</b>?</p>
+
+            <form method="post" class="delete-form">
+                {% csrf_token %}
+                <button type="submit" class="btn delete-btn">🗑 Да, удалить</button>
+            </form>
+
+            <div class="back-link">
+                <a href="{% url 'student_list' %}" class="btn back">⬅ Отмена</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

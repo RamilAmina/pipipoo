@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if form.instance.pk %}Редактировать студента{% else %}Добавить студента{% endif %}</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>{% if form.instance.pk %}Редактировать студента{% else %}Добавить студента{% endif %}</h1>
+
+        <form method="post" enctype="multipart/form-data" class="student-form">
+            {% csrf_token %}
+
+            {# Превью текущего фото при редактировании #}
+            {% if form.instance and form.instance.pk and form.instance.photo %}
+                <div style="margin-bottom:12px;">
+                    <label>Текущее фото:</label><br>
+                    <img src="{{ form.instance.photo.url }}" alt="Фото" style="width:120px;height:120px;object-fit:cover;border-radius:8px;border:1px solid #eee;">
+                </div>
+            {% endif %}
+
+            {# Поле загрузки: если ты хочешь управление порядком полей, можно вывести явно: #}
+            {# {{ form.first_name }} {{ form.last_name }} ... {{ form.photo }} #}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn">💾 Сохранить</button>
+        </form>
+
+        <div class="back-link">
+            <a href="{% url 'student_list' %}" class="btn back">⬅ Назад</a>
+        </div>
+    </div>
+</body>
+</html>
